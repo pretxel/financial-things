@@ -1,18 +1,13 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
-import eslintConfigNext from "@next/eslint-plugin-next";
+import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
 import globals from "globals";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
 const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    ignores: [".next/**", "node_modules/**", "next-env.d.ts"],
+  },
+  ...nextCoreWebVitals,
+  ...nextTypescript,
   {
     files: ["**/**.ts"],
     rules: {
@@ -20,10 +15,6 @@ const eslintConfig = [
     },
   },
   {
-    ...eslintConfigNext.configs.recommended,
-    plugins: {
-      "@next/next": eslintConfigNext,
-    },
     settings: {
       react: {
         version: "detect",
